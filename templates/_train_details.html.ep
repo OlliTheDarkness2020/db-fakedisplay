@@ -197,7 +197,9 @@
 %     for my $pair (@{$departure->{moreinfo}}) {
         <li>
 %       if (ref($pair->[0]) eq 'DateTime') {
-%         if ($pair->[0]->day != $dt_now->day) {
+%         if (@{$pair} >= 5 and $pair->[2] and $pair->[3] and $pair->[4]) {
+%         }
+%         elsif ($pair->[0]->day != $dt_now->day ) {
 %           $pair->[0]->set_locale('de_DE');
 %=          $pair->[0]->strftime('%a %H:%M')
 %         }
@@ -207,6 +209,16 @@
           <span class="reason">
 %=        $pair->[1]
           </span>
+%         if (@{$pair} >= 5 and $pair->[2] and $pair->[3] and $pair->[4]) {
+            <%= $pair->[2] %>
+%           if ($pair->[3]->day_of_year != $dt_now->day_of_year or $pair->[4]->day_of_year != $dt_now->day_of_year) {
+              (<%= $pair->[3]->strftime('%d.%m. %H:%M') %> → <%= $pair->[4]->strftime('%d.%m. %H:%M') %>)
+%           }
+%           else {
+              (<%= $pair->[3]->strftime('%H:%M') %> → <%= $pair->[4]->strftime('%H:%M') %>)
+%           }
+            – Details unbekannt
+%         }
 %       }
 %       else {
 %         if ($pair->[1]{icon}) {

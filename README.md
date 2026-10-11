@@ -18,8 +18,12 @@ Dependencies
 
  * perl >= 5.20
  * carton or cpanminus
- * build-essential
  * git
+ * libc6-dev
+ * libssl-dev
+ * libxml2-dev
+ * make
+ * zlib1g-dev
 
 Installation
 ---
@@ -67,16 +71,15 @@ readable by your www user, and re-run `carton install` or `cpanm --installdeps
 Installation with Docker
 ---
 
-A db-infoscreen image is available on Docker Hub. You can install and run it
-as follows:
+A db-infoscreen image for both amd64 and arm64 is available on Docker Hub.
+You can install and run it as follows:
 
 ```
-docker pull derfnull/db-fakedisplay:latest
-docker run --rm -p 8000:8092 -v "$(pwd)/templates:/app/ext-templates:ro" derfnull/db-fakedisplay
+docker run --rm -p 8000:8092 -v "$(pwd)/templates:/app/ext-templates:ro" derfnull/db-fakedisplay:latest
 ```
 
-This will make the web service available on port 8000.  Note that you should
-provide imprint and privacy policy pages, see the Setup notes below.
+This will make the web service available on port 8000.
+Note that you should provide an imprint and a privacy policy in the `templates/` directory; see the Setup notes below.
 
 Use `docker run -e DBFAKEDISPLAY_WORKERS=4 ...` and similar to pass environment
 variables to the db-infoscreen service.
@@ -167,6 +170,24 @@ The easiest way of making changes available is by maintaining a public fork of
 the Git repository. A tarball is also acceptable. Please change `source_url` in
 `lib/DBInfoscreen.pm` to point to your Git repository / source archive if you
 are using a version with custom changes.
+
+Contributing
+---
+
+You may report issues and contribute bugfixes at
+<https://codeberg.org/derf/db-infoscreen> or
+<https://github.com/derf/db-fakedisplay> – use whichever platform works best
+for you.
+Please get in touch before starting work on more invasive changes.
+
+Keep in mind that this is a hobby project, and I take care to ensure that it
+remains that way.  As such, while I appreciate suggestions, bug reports,
+patches and similar, please do not expect a timely response to anything you
+submit.  I typically only address issues and merge requests when I have the
+capacity for them *and* when doing so does not feel like a chore.
+
+"AI" (as in, Large Language Models / LLMs such as ChatGPT, Claude, Copilot,
+Cursor, Grok, etc.) may not be used for contributions to this project.
 
 Resources
 ---
